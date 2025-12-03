@@ -1,0 +1,17 @@
+@page "/products"
+@inject ProductService ProdService
+<h3>Product List</h3>
+@if(products==null){<p>Loading...</p>}
+else{
+@foreach(var p in products){
+<div class="card">
+<h4>@p.Name</h4>
+<p>Price: ₹@p.Price</p>
+<p>@p.Description</p>
+</div>
+}}
+@code{
+List<Product>? products;
+protected override async Task OnInitializedAsync(){
+products=await ProdService.GetProductsAsync();
+}}
